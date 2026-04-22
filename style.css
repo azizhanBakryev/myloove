@@ -1,0 +1,88 @@
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    overflow-x: hidden;
+}
+
+/* loader */
+.loader {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    transition: 1.5s ease;
+}
+
+.fade-text {
+    color: red;
+    font-size: 40px;
+}
+
+/* scenes */
+.scene {
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+/* text */
+h1.big {
+    font-size: 55px;
+}
+
+p {
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+/* media */
+img, video {
+    width: 100%;
+    border-radius: 16px;
+}
+
+/* reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* shock text */
+.shock {
+    font-size: 32px;
+}
+
+/* final glow */
+.glow {
+    color: #ff2d7a;
+    text-shadow: 0 0 25px #ff2d7a;
+}
+
+/* shake final */
+.shake {
+    animation: shake 0.8s infinite alternate;
+}
+
+@keyframes shake {
+    from { transform: translateX(-1px); }
+    to { transform: translateX(1px); }
+}
+
+/* fade */
+.fade {
+    opacity: 0.6;
+}

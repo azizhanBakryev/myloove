@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="{{ url_for('static', filename='music.mp3') }}">
+</audio>
+
+<!-- INTRO -->
+<div class="loader">
+    <div class="fade-text">...</div>
+</div>
+
+<!-- HERO -->
+<div class="scene hero reveal">
+    <h1 class="type big">2 ГОДА НАС</h1>
+    <p class="type">и я всё ещё не понимаю, как это стало реальностью</p>
+</div>
+
+<!-- SCENE 1 -->
+<div class="scene reveal">
+    <h2 class="type shock">С чего всё началось</h2>
+    <p class="type">
+        мы просто пересеклись.<br>
+        без ожиданий.<br>
+        но с последствиями.
+    </p>
+</div>
+
+<!-- PHOTO -->
+<div class="scene media reveal">
+    <img src="{{ url_for('static', filename='photo1.jpg') }}">
+</div>
+
+<div class="scene media reveal">
+    <img src="{{ url_for('static', filename='photo2.jpg') }}">
+</div>
+<!-- SCENE 2 -->
+<div class="scene reveal">
+    <h2 class="type shock">Потом ты осталась</h2>
+    <p class="type">
+        сначала как сообщение.<br>
+        потом как привычка.<br>
+        потом как часть меня.
+    </p>
+</div>
+
+<!-- VIDEO -->
+<div class="scene media reveal">
+    <video autoplay muted loop playsinline>
+        <source src="{{ url_for('static', filename='video1.mp4') }}">
+    </video>
+</div>
+
+<!-- SCENE 3 -->
+<div class="scene reveal">
+    <h2 class="type shock">Самое странное</h2>
+    <p class="type">
+        я не заметил,<br>
+        как ты стала моим “всегда”.
+    </p>
+</div>
+
+<!-- SCENE 4 -->
+<div class="scene reveal">
+    <h2 class="type shock">И правда в том</h2>
+    <p class="type">
+        любовь — это не идеальность.<br>
+        это выбор.<br>
+        каждый день.
+    </p>
+</div>
+
+<!-- FINAL -->
+<div class="scene final reveal">
+    <h1 class="glow type big shake">Я ЛЮБЛЮ ТЕБЯ</h1>
+    <p class="type fade">
+        и если бы время можно было вернуть —<br>
+        я бы выбрал тебя снова.
+    </p>
+</div>
+
+<!-- SCRIPT -->
+<script>
+const music = document.getElementById("music");
+
+/* unlock audio */
+document.body.addEventListener("click", () => {
+music.volume = 0;
+music.play();
+music.currentTime = 32;
+
+let v = 0;
+const fade = setInterval(() => {
+    if (v < 0.4) {
+        v += 0.02;
+        music.volume = v;
+    } else {
+        clearInterval(fade);
+    }
+}, 100);
+}, { once: true });
+
+/* loader */
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.querySelector(".loader").style.opacity = "0";
+    }, 2000);
+});
+
+/* reveal */
+const items = document.querySelectorAll(".reveal");
+
+function reveal() {
+    items.forEach(el => {
+        const rect = el.getBoundingClientRect();
+
+        if (rect.top < window.innerHeight - 80) {
+            el.classList.add("active");
+
+            if (el.classList.contains("hero")) music.volume = 0.25;
+            if (el.classList.contains("final")) music.volume = 0.8;
+        }
+    });
+}
+
+window.addEventListener("scroll", reveal);
+reveal();
+</script>
+
+</body>
+</html>
